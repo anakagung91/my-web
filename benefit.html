@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kamping Kita Roleplay</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* VARIABLES */
+        :root {
+            --primary-bg: #0a0a1a;
+            --secondary-bg: #13132e;
+            --accent-blue: #00a8ff;
+            --accent-pink: #ff3860;
+            --accent-purple: #9c56ff;
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0d0;
+            --card-bg: rgba(30, 30, 60, 0.7);
+            --card-border: rgba(100, 100, 255, 0.3);
+            --glow-blue: 0 0 10px var(--accent-blue);
+            --glow-pink: 0 0 10px var(--accent-pink);
+            --accent-green: #00cc66;
+            --glow-green: 0 0 10px var(--accent-green);
+            --accent-orange: #ff7b00;
+            --glow-orange: 0 0 10px var(--accent-orange);
+        }
+
+        /* BASE STYLES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(to bottom, #050510, #1a1a3a);
+            color: var(--text-primary);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* HEADER STYLES */
+        header {
+            text-align: center;
+            padding: 30px 20px;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 2px solid var(--accent-blue);
+            box-shadow: var(--glow-blue);
+        }
+
+        .header-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, #001528, #003060, #001528);
+            z-index: -1;
+            opacity: 0.8;
+        }
+
+        h1 {
+            font-size: 3rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 15px;
+            text-shadow: 0 0 15px var(--accent-blue);
+            color: var(--accent-blue);
+            font-weight: 800;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .divider-line {
+            height: 2px;
+            flex: 1;
+            background: linear-gradient(to right, transparent, var(--accent-blue), transparent);
+        }
+
+        .divider-icon {
+            margin: 0 15px;
+            color: var(--accent-blue);
+            font-size: 1.5rem;
+        }
+
+        /* SECTION STYLES */
+        .section {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 1px solid var(--card-border);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            color: var(--accent-blue);
+        }
+
+        h2 i {
+            margin-right: 15px;
+            color: var(--accent-pink);
+        }
+
+        /* BENEFIT CARDS */
+        .benefit-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .benefit-card {
+            background: rgba(20, 25, 50, 0.8);
+            border-radius: 10px;
+            padding: 20px;
+            border-left: 4px solid var(--accent-pink);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--glow-pink);
+        }
+
+        .benefit-card h3 {
+            color: var(--accent-pink);
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .benefit-card h3 i {
+            margin-right: 10px;
+        }
+
+        .benefit-list {
+            list-style-type: none;
+        }
+
+        .benefit-list li {
+            padding: 8px 0;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+        }
+
+        .benefit-list li:last-child {
+            border-bottom: none;
+        }
+
+        .benefit-list li i {
+            margin-right: 10px;
+            color: var(--accent-blue);
+        }
+
+        /* UPDATE CARDS */
+        .update-card {
+            background: rgba(20, 40, 40, 0.8);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--accent-green);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .update-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--glow-green);
+        }
+
+        .update-card h3 {
+            color: var(--accent-green);
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .update-card h3 i {
+            margin-right: 10px;
+        }
+
+        .update-date {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        /* LIST STYLES */
+        .feature-list {
+            list-style-type: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .feature-list li {
+            background: rgba(30, 35, 60, 0.6);
+            padding: 12px 15px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .feature-list li:hover {
+            background: rgba(40, 45, 70, 0.8);
+            transform: translateX(5px);
+        }
+
+        .feature-list li i {
+            margin-right: 10px;
+            color: var(--accent-purple);
+        }
+
+        .badge {
+            background: var(--accent-pink);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-left: 10px;
+        }
+
+        .badge-new {
+            background: var(--accent-green);
+        }
+
+        /* BUTTON STYLES */
+        .discord-link {
+            display: block;
+            text-align: center;
+            margin: 40px auto;
+            padding: 15px 40px;
+            background: linear-gradient(to right, var(--accent-blue), var(--accent-purple));
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            width: fit-content;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .discord-link:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .discord-link:before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: rgba(255, 255, 255, 0.1);
+            transform: rotate(45deg);
+            transition: all 0.5s ease;
+            z-index: 1;
+        }
+
+        .discord-link:hover:before {
+            transform: rotate(45deg) translate(50px, 50px);
+        }
+
+        .discord-link span {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ADMIN PANEL */
+        .admin-panel {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .admin-toggle {
+            background: var(--accent-orange);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: var(--glow-orange);
+            transition: all 0.3s ease;
+        }
+
+        .admin-toggle:hover {
+            transform: rotate(90deg);
+        }
+
+        .admin-content {
+            display: none;
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            width: 350px;
+            background: var(--secondary-bg);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--accent-orange);
+            z-index: 1000;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .admin-content h3 {
+            color: var(--accent-orange);
+            margin-bottom: 15px;
+            text-align: center;
+            border-bottom: 1px solid var(--accent-orange);
+            padding-bottom: 10px;
+        }
+
+        .admin-form {
+            margin-bottom: 15px;
+        }
+
+        .admin-form label {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--text-secondary);
+        }
+
+        .admin-form input,
+        .admin-form textarea,
+        .admin-form select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid var(--card-border);
+            background: rgba(0, 0, 0, 0.3);
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+
+        .admin-form button {
+            background: var(--accent-orange);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .admin-form button:hover {
+            background: var(--accent-blue);
+        }
+
+        .edit-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.5);
+            color: var(--text-primary);
+            border: none;
+            border-radius: 5px;
+            padding: 5px 10px;
+            cursor: pointer;
+            opacity: 0;
+            transition: all 0.3s ease;
+            font-size: 0.8rem;
+        }
+
+        .section:hover .edit-btn,
+        .benefit-card:hover .edit-btn,
+        .update-card:hover .edit-btn,
+        .feature-list li:hover .edit-btn {
+            opacity: 1;
+        }
+
+        /* Ripple effect */
+        .ripple {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ripple-effect {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.4);
+            transform: scale(0);
+            animation: ripple 0.6s linear;
+        }
+
+        @keyframes ripple {
+            to {
+                transform: scale(2.5);
+                opacity: 0;
+            }
+        }
+
+        /* COUNTDOWN TIMER */
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .countdown-item {
+            background: rgba(30, 35, 60, 0.8);
+            padding: 15px;
+            border-radius: 10px;
+            min-width: 80px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .countdown-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--accent-blue);
+            text-shadow: 0 0 10px var(--accent-blue);
+        }
+
+        .countdown-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-top: 5px;
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .animate {
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+        .delay-4 { animation-delay: 0.8s; }
+        .delay-5 { animation-delay: 1.0s; }
+
+        /* RESPONSIVE STYLES */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .benefit-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .feature-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .section {
+                padding: 20px;
+            }
+            
+            .countdown {
+                flex-wrap: wrap;
+            }
+            
+            .countdown-item {
+                min-width: 70px;
+            }
+            
+            .countdown-number {
+                font-size: 1.5rem;
+            }
+            
+            .admin-content {
+                width: 90%;
+                right: 5%;
+                left: 5%;
+            }
+        }
+
+        /* PARTICLE EFFECT */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+
+        /* SCROLLBAR STYLING */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--primary-bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-blue);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-purple);
+        }
+    </style>
+</head>
+<body>
+    <div id="particles-js"></div>
+    
+    <!-- Admin Panel -->
+    <div class="admin-panel">
+        <button class="admin-toggle" id="adminToggle">
+            <i class="fas fa-cog"></i>
+        </button>
+        <div class="admin-content" id="adminContent">
+            <h3><i class="fas fa-user-cog"></i> Panel Admin</h3>
+            
+            <div class="admin-form">
+                <label for="adminPassword">Password Admin:</label>
+                <input type="password" id="adminPassword" placeholder="Masukkan password">
+                <button onclick="loginAdmin()">Login</button>
+            </div>
+            
+            <div id="adminControls" style="display: none;">
+                <div class="admin-form">
+                    <h4>Edit Section</h4>
+                    <label for="sectionSelect">Pilih Section:</label>
+                    <select id="sectionSelect">
+                        <option value="benefitCowo">Benefit Cowo</option>
+                        <option value="benefitCewe">Benefit Cewe</option>
+                        <option value="godside">Open Import Godside</option>
+                        <option value="bedside">Open Import Bedside</option>
+                        <option value="inGame">In Game</option>
+                        <option value="updates">Fitur Update</option>
+                    </select>
+                    <button onclick="loadSectionData()">Load Data</button>
+                </div>
+                
+                <div id="sectionEditor"></div>
+                
+                <div class="admin-form">
+                    <h4>Edit Countdown</h4>
+                    <label for="countdownDate">Tanggal Target:</label>
+                    <input type="datetime-local" id="countdownDate">
+                    <button onclick="updateCountdown()">Update Countdown</button>
+                </div>
+                
+                <div class="admin-form">
+                    <h4>Edit Discord Link</h4>
+                    <label for="discordUrl">URL Discord:</label>
+                    <input type="url" id="discordUrl" placeholder="https://discord.gg/...">
+                    <button onclick="updateDiscordLink()">Update Link</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="container">
+        <header>
+            <div class="header-bg"></div>
+            <h1>Kampung Kita Roleplay</h1>
+            <div class="divider">
+                <div class="divider-line"></div>
+                <div class="divider-icon"><i class="fas fa-star"></i></div>
+                <div class="divider-line"></div>
+            </div>
+            
+            <!-- Countdown Timer -->
+            <div class="countdown animate">
+                <div class="countdown-item">
+                    <div class="countdown-number" id="days">00</div>
+                    <div class="countdown-label">Hari</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="hours">00</div>
+                    <div class="countdown-label">Jam</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="minutes">00</div>
+                    <div class="countdown-label">Menit</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="seconds">00</div>
+                    <div class="countdown-label">Detik</div>
+                </div>
+            </div>
+        </header>
+        
+        <!-- NEW: Update Section -->
+        <section class="section animate" id="updatesSection">
+            <button class="edit-btn" onclick="editSection('updates')"><i class="fas fa-edit"></i> Edit</button>
+            <h2><i class="fas fa-sync-alt"></i> Fitur Update Terbaru</h2>
+            
+            <div class="update-card" id="update1">
+                <button class="edit-btn" onclick="editUpdate(1)"><i class="fas fa-edit"></i></button>
+                <h3><i class="fas fa-plus-circle"></i> Sistem Kendaraan Baru</h3>
+                <span class="update-date"><i class="far fa-calendar-alt"></i> 15 Maret 2023</span>
+                <p>Menambahkan 15 kendaraan baru dengan custom handling dan modifikasi eksklusif untuk member VIP.</p>
+            </div>
+            
+            <div class="update-card" id="update2">
+                <button class="edit-btn" onclick="editUpdate(2)"><i class="fas fa-edit"></i></button>
+                <h3><i class="fas fa-tools"></i> Perbaikan Bug</h3>
+                <span class="update-date"><i class="far fa-calendar-alt"></i> 10 Maret 2023</span>
+                <p>Memperbaiki bug pada sistem inventory dan masalah crash server yang terjadi selama event.</p>
+            </div>
+            
+            <div class="update-card" id="update3">
+                <button class="edit-btn" onclick="editUpdate(3)"><i class="fas fa-edit"></i></button>
+                <h3><i class="fas fa-shield-alt"></i> Sistem Anti-Cheat Upgrade</h3>
+                <span class="update-date"><i class="far fa-calendar-alt"></i> 5 Maret 2023</span>
+                <p>Upgrade sistem anti-cheat dengan deteksi yang lebih akurat untuk menjaga kenyamanan bermain.</p>
+            </div>
+        </section>
+        
+        <section class="section animate delay-1" id="benefitCowoSection">
+            <button class="edit-btn" onclick="editSection('benefitCowo')"><i class="fas fa-edit"></i> Edit</button>
+            <h2><i class="fas fa-gift"></i> Benefit Cowo</h2>
+            <div class="benefit-grid">
+                <div class="benefit-card" id="benefitCowoCard">
+                    <button class="edit-btn" onclick="editBenefit('cowo')"><i class="fas fa-edit"></i></button>
+                    <h3><i class="fas fa-box-open"></i> Starter Package</h3>
+                    <ul class="benefit-list">
+                        <li><i class="fas fa-utensils"></i> Makan Minum +10</li>
+                        <li><i class="fas fa-money-bill-wave"></i> Uang 8.000</li>
+                        <li><i class="fas fa-mobile-alt"></i> Handphone (1)</li>
+                        <li><i class="fas fa-car"></i> Kendaraan Sanchez</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section animate delay-2" id="benefitCeweSection">
+            <button class="edit-btn" onclick="editSection('benefitCewe')"><i class="fas fa-edit"></i> Edit</button>
+            <h2><i class="fas fa-gift"></i> Benefit Cewe</h2>
+            <div class="benefit-grid">
+                <div class="benefit-card" id="benefitCeweCard">
+                    <button class="edit-btn" onclick="editBenefit('cewe')"><i class="fas fa-edit"></i></button>
+                    <h3><i class="fas fa-crown"></i> Premium Package</h3>
+                    <ul class="benefit-list">
+                        <li><i class="fas fa-utensils"></i> Makan Minum +10</li>
+                        <li><i class="fas fa-car"></i> Kendaraan ZR-350</li>
+                        <li><i class="fas fa-mobile-alt"></i> FREE CUSTOM NUMBER</li>
+                        <li><i class="fas fa-gem"></i> VIP Diamon 14 Hari</li>
+                        <li><i class="fas fa-money-bill-wave"></i> Uang IC $10.000</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section animate delay-3" id="godsideSection">
+            <button class="edit-btn" onclick="editSection('godside')"><i class="fas fa-edit"></i> Edit</button>
+            <h2><i class="fas fa-unlock"></i> Open Import Godside</h2>
+            <ul class="feature-list">
+                <li><i class="fas fa-building"></i> Pemerintah <button class="edit-btn" onclick="editListItem('godside', 0)"><i class="fas fa-edit"></i></button></li>
+                <li><i class="fas fa-police-box"></i> Kepolisian <button class="edit-btn" onclick="editListItem('godside', 1)"><i class="fas fa-edit"></i></button></li>
+                <li><i class="fas fa-ambulance"></i> Medis <button class="edit-btn" onclick="editListItem('godside', 2)"><i class="fas fa-edit"></i></button></li>
+                <li><i class="fas fa-tv"></i> SANews <button class="edit-btn" onclick="editListItem('godside', 3)"><i class="fas fa-edit"></i></button></li>
+                <li><i class="fas fa-store"></i> Pedagang <button class="edit-btn" onclick="editListItem('godside', 4)"><i class="fas fa-edit"></i></button></li>
+                <li><i class="fas fa-motorcycle"></i> Go-Jek <button class="edit-btn" onclick="editListItem('godside', 5)"><i class="fas fa-edit"></i></button></li>
+                <li><i class="fas fa-tools"></i> Mechanic <button class="edit-btn" onclick="editListItem('godside', 6)"><i class="fas fa-edit"></i></button></li>
+            </ul>
+        </section>
+        
+        <section class="section animate delay-4" id="bedsideSection">
+            <button class="edit-btn" onclick="editSection('bedside')"><i class="fas fa-edit"></i> Edit</button>
+            <h2><i class="fas fa-unlock"></i> Open Import Bedside</h2>
+            <ul class="feature-list">
+                <li><i class="fas fa-user-secret"></i> Gangster <span class="badge">0/5</span> <button class="edit-btn" onclick="editListItem('bedside', 0)"><i class="fas fa-edit"></i></button></li>
+                <li><i class="fas fa-user-secret"></i> Mafia <span class="badge">0/5</span> <button class="edit-btn" onclick="editListItem('bedside', 1)"><i class="fas fa-edit"></i></button></li>
+                <li><i class="fas fa-skull"></i> Cartel <span class="badge">0/5</span> <button class="edit-btn" onclick="editListItem('bedside', 2)"><i class="fas fa-edit"></i></button></li>
+                <li><i class="fas fa-helmet-safety"></i> MC <span class="badge">0/5</span> <button class="edit-btn" onclick="editListItem('bedside', 3)"><i class="fas fa-edit"></i></button></li>
+                <li><i class="fas fa-car-side"></i> JDM <span class="badge">0/5</span> <button class="edit-btn" onclick="editListItem('bedside', 4)"><i class="fas fa-edit"></i></button></li>
+            </ul>
+        </section>
+        
+        <section class="section animate delay-5" id="inGameSection">
+            <button class="edit-btn" onclick="editSection('inGame')"><i class="fas fa-edit"></i> Edit</button>
+            <h2><i class="fas fa-gamepad"></i> In Game</h2>
+            <div class="benefit-grid">
+                <div class="benefit-card" id="featuresCard">
+                    <button class="edit-btn" onclick="editInGameCard('features')"><i class="fas fa-edit"></i></button>
+                    <h3><i class="fas fa-list"></i> Features</h3>
+                    <ul class="benefit-list">
+                        <li><i class="fas fa-box"></i> Starterpack</li>
+                        <li><i class="fas fa-store-slash"></i> Black Market</li>
+                        <li><i class="fas fa-mobile"></i> TD HP</li>
+                        <li><i class="fas fa-shopping-bag"></i> TD INV</li>
+                        <li><i class="fas fa-ellipsis-h"></i> DLL</li>
+                    </ul>
+                </div>
+                
+                <div class="benefit-card" id="activitiesCard">
+                    <button class="edit-btn" onclick="editInGameCard('activities')"><i class="fas fa-edit"></i></button>
+                    <h3><i class="fas fa-bullseye"></i> Activities</h3>
+                    <ul class="benefit-list">
+                        <li><i class="fas fa-university"></i> Rob Bank <span class="badge">SOON</span></li>
+                        <li><i class="fas fa-money-bill-alt"></i> Rob ATM <span class="badge">SOON</span></li>
+                        <li><i class="fas fa-store"></i> Rob Warung</li>
+                        <li><i class="fas fa-cannabis"></i> Kanabis</li>
+                        <li><i class="fas fa-leaf"></i> Marijuana</li>
+                    </ul>
+                </div>
+                
+                <div class="benefit-card" id="systemsCard">
+                    <button class="edit-btn" onclick="editInGameCard('systems')"><i class="fas fa-edit"></i></button>
+                    <h3><i class="fas fa-cogs"></i> Systems</h3>
+                    <ul class="benefit-list">
+                        <li><i class="fas fa-map-marked-alt"></i> Mapping Melimpah</li>
+                        <li><i class="fas fa-microphone"></i> System Voice Only</li>
+                        <li><i class="fas fa-dollar-sign"></i> System Dollar Menengah</li>
+                        <li><i class="fas fa-id-card"></i> System UCP</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <a href="https://discord.gg/tNGKVxKYCY" target="_blank" class="discord-link ripple animate" id="discordLink">
+            <span><i class="fab fa-discord"></i> Join Discord Server</span>
+        </a>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        // Initialize particles.js
+        document.addEventListener('DOMContentLoaded', function() {
+            particlesJS('particles-js', {
+                particles: {
+                    number: { value: 80, density: { enable: true, value_area: 800 } },
+                    color: { value: "#00a8ff" },
+                    shape: { type: "circle" },
+                    opacity: { value: 0.5, random: true },
+                    size: { value: 3, random: true },
+                    line_linked: {
+                        enable: true,
+                        distance: 150,
+                        color: "#00a8ff",
+                        opacity: 0.4,
+                        width: 1
+                    },
+                    move: {
+                        enable: true,
+                        speed: 2,
+                        direction: "none",
+                        random: true,
+                        out_mode: "out"
+                    }
+                },
+                interactivity: {
+                    detect_on: "canvas",
+                    events: {
+                        onhover: { enable: true, mode: "repulse" },
+                        onclick: { enable: true, mode: "push" }
+                    }
+                }
+            });
+
+            // Set countdown date (contoh: 30 hari dari sekarang)
+            let countdownDate = localStorage.getItem('countdownDate');
+            if (!countdownDate) {
+                countdownDate = new Date();
+                countdownDate.setDate(countdownDate.getDate() + 30);
+                localStorage.setItem('countdownDate', countdownDate.toString());
+            } else {
+                countdownDate = new Date(countdownDate);
+            }
+            
+            // Update countdown every second
+            const countdownTimer = setInterval(function() {
+                const now = new Date().getTime();
+                const distance = countdownDate - now;
+                
+                // Calculate days, hours, minutes, seconds
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                
+                // Display the result
+                document.getElementById("days").innerText = days.toString().padStart(2, '0');
+                document.getElementById("hours").innerText = hours.toString().padStart(2, '0');
+                document.getElementById("minutes").innerText = minutes.toString().padStart(2, '0');
+                document.getElementById("seconds").innerText = seconds.toString().padStart(2, '0');
+                
+                // If the countdown is finished
+                if (distance < 0) {
+                    clearInterval(countdownTimer);
+                    document.getElementById("countdown").innerHTML = "EXPIRED";
+                }
+            }, 1000);
+            
+            // Load saved Discord link if exists
+            const savedDiscordLink = localStorage.getItem('discordLink');
+            if (savedDiscordLink) {
+                document.getElementById('discordLink').href = savedDiscordLink;
+            }
+        });
+
+        // Admin Panel Functions
+        document.getElementById('adminToggle').addEventListener('click', function() {
+            const adminContent = document.getElementById('adminContent');
+            adminContent.style.display = adminContent.style.display === 'block' ? 'none' : 'block';
+        });
+        
+        function loginAdmin() {
+            const password = document.getElementById('adminPassword').value;
+            // Password sederhana untuk demo (dalam production gunakan autentikasi yang lebih aman)
+            if (password === 'nathan321') {
+                document.getElementById('adminControls').style.display = 'block';
+                alert('Login berhasil!');
+            } else {
+                alert('Password salah!');
+            }
+        }
+        
+        function loadSectionData() {
+            const sectionSelect = document.getElementById('sectionSelect');
+            const selectedSection = sectionSelect.value;
+            const editor = document.getElementById('sectionEditor');
+            
+            editor.innerHTML = '<h4>Edit ' + sectionSelect.options[sectionSelect.selectedIndex].text + '</h4>';
+            
+            if (selectedSection === 'benefitCowo' || selectedSection === 'benefitCewe') {
+                editor.innerHTML += `
+                    <div class="admin-form">
+                        <label for="benefitTitle">Judul Benefit:</label>
+                        <input type="text" id="benefitTitle" value="${document.querySelector(`#${selectedSection}Card h3`).textContent}">
+                        <label>Item Benefit:</label>
+                        <div id="benefitItems">
+                `;
+                
+                const items = document.querySelectorAll(`#${selectedSection}Card .benefit-list li`);
+                items.forEach((item, index) => {
+                    editor.innerHTML += `
+                        <input type="text" value="${item.textContent}" id="benefitItem${index}">
+                    `;
+                });
+                
+                editor.innerHTML += `
+                        </div>
+                        <button onclick="saveBenefit('${selectedSection}')">Simpan Perubahan</button>
+                    </div>
+                `;
+            } else if (selectedSection === 'godside' || selectedSection === 'bedside') {
+                editor.innerHTML += `
+                    <div class="admin-form">
+                        <label>Daftar Item:</label>
+                        <div id="listItems">
+                `;
+                
+                const items = document.querySelectorAll(`#${selectedSection}Section .feature-list li`);
+                items.forEach((item, index) => {
+                    // Hapus tombol edit dari teks
+                    const itemText = item.textContent.replace('Edit', '').trim();
+                    editor.innerHTML += `
+                        <input type="text" value="${itemText}" id="listItem${index}">
+                    `;
+                });
+                
+                editor.innerHTML += `
+                        </div>
+                        <button onclick="saveList('${selectedSection}')">Simpan Perubahan</button>
+                    </div>
+                `;
+            } else if (selectedSection === 'inGame') {
+                editor.innerHTML += `
+                    <div class="admin-form">
+                        <label>Pilih Kartu:</label>
+                        <select id="inGameCardSelect">
+                            <option value="features">Features</option>
+                            <option value="activities">Activities</option>
+                            <option value="systems">Systems</option>
+                        </select>
+                        <button onclick="loadInGameCard()">Load Kartu</button>
+                        <div id="inGameCardEditor"></div>
+                    </div>
+                `;
+            } else if (selectedSection === 'updates') {
+                editor.innerHTML += `
+                    <div class="admin-form">
+                        <label>Pilih Update:</label>
+                        <select id="updateSelect">
+                            <option value="1">Update 1</option>
+                            <option value="2">Update 2</option>
+                            <option value="3">Update 3</option>
+                        </select>
+                        <button onclick="loadUpdate()">Load Update</button>
+                        <div id="updateEditor"></div>
+                    </div>
+                `;
+            }
+        }
+        
+        function saveBenefit(section) {
+            const title = document.getElementById('benefitTitle').value;
+            document.querySelector(`#${section}Card h3`).textContent = title;
+            
+            const items = document.querySelectorAll(`#${section}Card .benefit-list li`);
+            items.forEach((item, index) => {
+                const newValue = document.getElementById(`benefitItem${index}`).value;
+                item.textContent = newValue;
+            });
+            
+            alert('Perubahan berhasil disimpan!');
+        }
+        
+        function saveList(section) {
+            const items = document.querySelectorAll(`#${section}Section .feature-list li`);
+            items.forEach((item, index) => {
+                const newValue = document.getElementById(`listItem${index}`).value;
+                // Simpan teks asli tanpa badge dan tombol edit
+                const iconClass = item.querySelector('i').className;
+                const badge = item.querySelector('.badge') ? item.querySelector('.badge').outerHTML : '';
+                
+                item.innerHTML = `<i class="${iconClass}"></i> ${newValue} ${badge} <button class="edit-btn" onclick="editListItem('${section}', ${index})"><i class="fas fa-edit"></i></button>`;
+            });
+            
+            alert('Perubahan berhasil disimpan!');
+        }
+        
+        function loadInGameCard() {
+            const cardType = document.getElementById('inGameCardSelect').value;
+            const editor = document.getElementById('inGameCardEditor');
+            
+            const card = document.getElementById(`${cardType}Card`);
+            const title = card.querySelector('h3').textContent;
+            
+            editor.innerHTML = `
+                <label for="inGameTitle">Judul:</label>
+                <input type="text" id="inGameTitle" value="${title}">
+                <label>Item:</label>
+                <div id="inGameItems">
+            `;
+            
+            const items = card.querySelectorAll('.benefit-list li');
+            items.forEach((item, index) => {
+                editor.innerHTML += `
+                    <input type="text" value="${item.textContent}" id="inGameItem${index}">
+                `;
+            });
+            
+            editor.innerHTML += `
+                </div>
+                <button onclick="saveInGameCard('${cardType}')">Simpan Perubahan</button>
+            `;
+        }
+        
+        function saveInGameCard(cardType) {
+            const title = document.getElementById('inGameTitle').value;
+            document.querySelector(`#${cardType}Card h3`).textContent = title;
+            
+            const items = document.querySelectorAll(`#${cardType}Card .benefit-list li`);
+            items.forEach((item, index) => {
+                const newValue = document.getElementById(`inGameItem${index}`).value;
+                item.textContent = newValue;
+            });
+            
+            alert('Perubahan berhasil disimpan!');
+        }
+        
+        function loadUpdate() {
+            const updateId = document.getElementById('updateSelect').value;
+            const editor = document.getElementById('updateEditor');
+            
+            const update = document.getElementById(`update${updateId}`);
+            const title = update.querySelector('h3').textContent;
+            const date = update.querySelector('.update-date').textContent.replace(' ', '');
+            const content = update.querySelector('p').textContent;
+            
+            editor.innerHTML = `
+                <label for="updateTitle">Judul:</label>
+                <input type="text" id="updateTitle" value="${title}">
+                <label for="updateDate">Tanggal:</label>
+                <input type="text" id="updateDate" value="${date}">
+                <label for="updateContent">Konten:</label>
+                <textarea id="updateContent" rows="4">${content}</textarea>
+                <button onclick="saveUpdate(${updateId})">Simpan Perubahan</button>
+            `;
+        }
+        
+        function saveUpdate(updateId) {
+            const title = document.getElementById('updateTitle').value;
+            const date = document.getElementById('updateDate').value;
+            const content = document.getElementById('updateContent').value;
+            
+            const update = document.getElementById(`update${updateId}`);
+            update.querySelector('h3').textContent = title;
+            update.querySelector('.update-date').innerHTML = `<i class="far fa-calendar-alt"></i> ${date}`;
+            update.querySelector('p').textContent = content;
+            
+            alert('Update berhasil disimpan!');
+        }
+        
+        function updateCountdown() {
+            const newDate = new Date(document.getElementById('countdownDate').value);
+            localStorage.setItem('countdownDate', newDate.toString());
+            alert('Countdown diperbarui! Halaman akan direfresh.');
+            location.reload();
+        }
+        
+        function updateDiscordLink() {
+            const newUrl = document.getElementById('discordUrl').value;
+            if (newUrl) {
+                localStorage.setItem('discordLink', newUrl);
+                document.getElementById('discordLink').href = newUrl;
+                alert('Link Discord diperbarui!');
+            }
+        }
+        
+        // Fungsi edit inline
+        function editSection(section) {
+            document.getElementById('adminToggle').click();
+            document.getElementById('sectionSelect').value = section;
+            loadSectionData();
+        }
+        
+        function editBenefit(type) {
+            document.getElementById('adminToggle').click();
+            document.getElementById('sectionSelect').value = `benefit${type.charAt(0).toUpperCase() + type.slice(1)}`;
+            loadSectionData();
+        }
+        
+        function editInGameCard(card) {
+            document.getElementById('adminToggle').click();
+            document.getElementById('sectionSelect').value = 'inGame';
+            loadSectionData();
+            setTimeout(() => {
+                document.getElementById('inGameCardSelect').value = card;
+                loadInGameCard();
+            }, 100);
+        }
+        
+        function editUpdate(id) {
+            document.getElementById('adminToggle').click();
+            document.getElementById('sectionSelect').value = 'updates';
+            loadSectionData();
+            setTimeout(() => {
+                document.getElementById('updateSelect').value = id;
+                loadUpdate();
+            }, 100);
+        }
+        
+        function editListItem(section, index) {
+            document.getElementById('adminToggle').click();
+            document.getElementById('sectionSelect').value = section;
+            loadSectionData();
+            // Scroll to the specific input
+            setTimeout(() => {
+                const input = document.getElementById(`listItem${index}`);
+                if (input) input.focus();
+            }, 200);
+        }
+
+        // Add scroll animation
+        function checkScroll() {
+            const elements = document.querySelectorAll('.section, .discord-link');
+            elements.forEach(element => {
+                const elementPosition = element.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.3;
+                
+                if (elementPosition < screenPosition) {
+                    element.classList.add('animate');
+                }
+            });
+        }
+
+        // Run on load and scroll
+        window.addEventListener('scroll', checkScroll);
+        window.addEventListener('load', checkScroll);
+
+        // Add interactive effects to cards
+        const cards = document.querySelectorAll('.benefit-card, .update-card');
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-5px)';
+                if (card.classList.contains('update-card')) {
+                    card.style.boxShadow = '0 5px 15px rgba(0, 204, 102, 0.3)';
+                } else {
+                    card.style.boxShadow = '0 5px 15px rgba(0, 168, 255, 0.3)';
+                }
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+                card.style.boxShadow = 'none';
+            });
+        });
+        
+        // Add ripple effect to Discord button
+        const discordBtn = document.querySelector('.discord-link');
+        discordBtn.addEventListener('click', function(e) {
+            // Create ripple element
+            const ripple = document.createElement('span');
+            ripple.classList.add('ripple-effect');
+            
+            // Position the ripple
+            const rect = this.getBoundingClientRect();
+            const size = Math.max(rect.width, rect.height);
+            const x = e.clientX - rect.left - size/2;
+            const y = e.clientY - rect.top - size/2;
+            
+            ripple.style.width = ripple.style.height = `${size}px`;
+            ripple.style.left = `${x}px`;
+            ripple.style.top = `${y}px`;
+            
+            this.appendChild(ripple);
+            
+            // Remove ripple after animation completes
+            setTimeout(() => {
+                ripple.remove();
+            }, 600);
+        });
+    </script>
+</body>
+</html>
